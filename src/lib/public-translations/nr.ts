@@ -1,6 +1,21 @@
 import type { PublicDictionary } from "./en";
 
 export const nr: PublicDictionary = {
+  "proof.storiesHeading": "Beyinjani ingcoco yokuthoma",
+  "proof.storyPending": "Kusalindwe indaba yekhasimende evunyelweko.",
+  "proof.contactHeading": "Ngubani ozokuthintana nawe",
+  "proof.namePending": "Ibizo lisalinde ukuvunyelwa",
+  "proof.rolePending": "Indima isalinde ukuqinisekiswa",
+  "proof.contactBody": "Isiqhema se-LegacyBuilder sisebenzisa imininingwana yombuzo wakho ukucoca ngeendingo zakho nangamagadango alandelako. Imininingwana yomuntu ozokuthintana nawe kokuthoma isalinde ukuqinisekiswa.",
+  "proof.organisationHeading": "Imininingwana yehlangano — isalinde ukuqinisekiswa",
+  "proof.organisationLabel": "Ihlangano eqhuba umsebenzi eqinisekisiweko",
+  "proof.organisationPending": "Ibizo lehlangano lisalinde ukuqinisekiswa.",
+  "proof.relationshipLabel": "Ubudlelwano nemikhiqizo",
+  "proof.relationshipPending": "Ubudlelwano ne-LegacyBuilder ne-SmartWill busalinde ukuqinisekiswa.",
+  "proof.emailLabel": "I-imeyili etjhejiweko",
+  "proof.emailPending": "Ukutjhejwa kwe-imeyili yokuthintana kusalinde ukuqinisekiswa.",
+  "proof.credentialLabel": "Ukuqinisekiswa kweziqu zobungcweti (ngokuzikhethela)",
+  "proof.credentialPending": "Isixhumanisi sokuqinisekisa sisalinde ukuvunyelwa, nakufaneleko.",
   "meta.homeTitle": "LegacyBuilder | Isiqondiso Sokuhlela Ifa eSewula Afrika",
   "meta.trustTitle": "Umbuzo Nge-Ithrasti | LegacyBuilder",
   "meta.notFoundTitle": "Ikhasi Alitholakalanga | LegacyBuilder",

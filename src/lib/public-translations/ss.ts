@@ -1,6 +1,21 @@
 import type { PublicDictionary } from "./en";
 
 export const ss: PublicDictionary = {
+  "proof.storiesHeading": "Beyinjani ingcoco yekucala",
+  "proof.storyPending": "Kusalindvwe indzaba yelikhasimende levunyelwe.",
+  "proof.contactHeading": "Ngubani lotawuchumana nawe",
+  "proof.namePending": "Libito lisalindze kuvunyelwa",
+  "proof.rolePending": "Indzima isalindze kucinisekiswa",
+  "proof.contactBody": "Licembu le-LegacyBuilder lisebentisa imininingwane yembuto wakho kucoca ngetidzingo takho netinyatselo letilandzelako. Imininingwane yemuntfu lotawuchumana nawe kucala isalindze kucinisekiswa.",
+  "proof.organisationHeading": "Imininingwane yenhlangano — isalindze kucinisekiswa",
+  "proof.organisationLabel": "Inhlangano lechuba umsebenti lecinisekisiwe",
+  "proof.organisationPending": "Libito lenhlangano lisalindze kucinisekiswa.",
+  "proof.relationshipLabel": "Budlelwane nemikhiqizo",
+  "proof.relationshipPending": "Budlelwane ne-LegacyBuilder ne-SmartWill busalindze kucinisekiswa.",
+  "proof.emailLabel": "I-imeyili legadziwe",
+  "proof.emailPending": "Kugadvwa kwe-imeyili yekuchumana kusalindze kucinisekiswa.",
+  "proof.credentialLabel": "Kucinisekiswa kweticu tebungcweti (ngekutikhetsela)",
+  "proof.credentialPending": "Sichumanisi sekucinisekisa sisalindze kuvunyelwa, nangabe kufanele.",
   "meta.homeTitle": "LegacyBuilder | Sikhombisi Sekuhlela Lifa eNingizimu Afrika",
   "meta.trustTitle": "Umbuzo Nge-Ithrasti | LegacyBuilder",
   "meta.notFoundTitle": "Likhasi Alitfolakalanga | LegacyBuilder",

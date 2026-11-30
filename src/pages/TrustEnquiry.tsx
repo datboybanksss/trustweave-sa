@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft, ArrowUpRight, CheckCircle2, Loader2, Mail, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CheckCircle2, Loader2, Mail, ShieldCheck, UserRound } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -176,6 +176,21 @@ export default function TrustEnquiry() {
             </div>
             <h1 className="font-regular text-4xl tracking-tight text-forest md:text-5xl">{t("guided.title")}</h1>
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{t("guided.intro")}</p>
+          </div>
+        </section>
+
+        <section className="container mx-auto max-w-3xl px-4 pt-10 md:pt-14" aria-labelledby="first-contact-heading">
+          <h2 id="first-contact-heading" className="font-newsreader text-3xl font-medium text-forest">{t("proof.contactHeading")}</h2>
+          <div className="mt-6 flex flex-col items-start gap-5 sm:flex-row">
+            <div aria-hidden="true" className="flex h-24 w-24 shrink-0 items-center justify-center rounded-lg border border-forest/10 bg-muted">
+              <UserRound className="h-10 w-10 text-muted-foreground" strokeWidth={1.5} />
+            </div>
+            <div className="min-w-0 space-y-2 leading-relaxed">
+              <p className="font-medium">{t("proof.namePending")}</p>
+              <p className="text-sm text-muted-foreground">{t("proof.rolePending")}</p>
+              <p className="text-muted-foreground">{t("proof.contactBody")}</p>
+              <a href="#privacy-information" className="inline-block text-forest underline underline-offset-4">{t("privacy.heading")}</a>
+            </div>
           </div>
         </section>
 

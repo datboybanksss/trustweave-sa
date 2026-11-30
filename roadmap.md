@@ -1,5 +1,10 @@
 # Trust enquiry flow
 
+## Pending public proof placeholders
+
+- [x] Add clearly pending trust/will stories, first-contact identity, and operating-organisation details in all 11 languages without invented proof or links
+- [x] Verify placement at 1440/390px in all 11 locales, privacy anchors, 25 existing tests, preview build, and mocked guided-form Back/failure/success; save without publishing or deploying
+
 ## Public homepage polish
 
 - [x] Apply warm forest/neutral theme, quiet sticky navigation, and serif split hero with decorative paperwork

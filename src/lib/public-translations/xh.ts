@@ -1,6 +1,21 @@
 import type { PublicDictionary } from "./en";
 
 export const xh: PublicDictionary = {
+  "proof.storiesHeading": "Yayinjani incoko yokuqala",
+  "proof.storyPending": "Kusalindwe ibali lomthengi elivunyiweyo.",
+  "proof.contactHeading": "Ngubani oza kuqhagamshelana nawe",
+  "proof.namePending": "Igama lisalinde ukuvunywa",
+  "proof.rolePending": "Indima isalinde ukuqinisekiswa",
+  "proof.contactBody": "Iqela le-LegacyBuilder lisebenzisa iinkcukacha zombuzo wakho ukuxoxa ngeemfuno zakho namanyathelo alandelayo. Iinkcukacha zomntu oza kuqhagamshelana nawe kuqala zisalinde ukuqinisekiswa.",
+  "proof.organisationHeading": "Iinkcukacha zombutho — zisalinde ukuqinisekiswa",
+  "proof.organisationLabel": "Umbutho oqhuba umsebenzi oqinisekisiweyo",
+  "proof.organisationPending": "Igama lombutho lisalinde ukuqinisekiswa.",
+  "proof.relationshipLabel": "Ubudlelwane neempawu zorhwebo",
+  "proof.relationshipPending": "Ubudlelwane ne-LegacyBuilder ne-SmartWill busalinde ukuqinisekiswa.",
+  "proof.emailLabel": "I-imeyili ebekwe esweni",
+  "proof.emailPending": "Ukubekwa esweni kwe-imeyili yoqhagamshelwano kusalinde ukuqinisekiswa.",
+  "proof.credentialLabel": "Ukuqinisekiswa kweziqinisekiso zobungcali (ukhetho)",
+  "proof.credentialPending": "Ikhonkco lokuqinisekisa lisalinde ukuvunywa, ukuba kufanelekile.",
   "meta.homeTitle": "LegacyBuilder | Isikhokelo Sokucwangcisa Ilifa eMzantsi Afrika",
   "meta.trustTitle": "Umbuzo Ngethrasti | LegacyBuilder",
   "meta.notFoundTitle": "Iphepha Alifunyenwanga | LegacyBuilder",

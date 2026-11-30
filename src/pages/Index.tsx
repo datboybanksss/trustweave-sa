@@ -105,6 +105,20 @@ const Index = () => {
         </div>
       </section>
 
+      <section className="container mx-auto max-w-6xl px-4 py-24" aria-labelledby="conversation-stories-heading">
+        <h2 id="conversation-stories-heading" className="mb-12 text-center font-newsreader text-3xl font-medium md:text-4xl">{t("proof.storiesHeading")}</h2>
+        <div className="grid gap-6 md:grid-cols-2">
+          {(["services.trustTitle", "services.willTitle"] as const).map((title) => (
+            <Card key={title} className="border-forest/10 bg-sand/20">
+              <CardContent className="p-8">
+                <h3 className="text-xl font-medium">{t(title)}</h3>
+                <p className="mt-4 leading-relaxed text-muted-foreground">{t("proof.storyPending")}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
       <section id="estate-calculator" className="container mx-auto max-w-6xl scroll-mt-24 px-4 py-24">
         <Card className="mx-auto max-w-6xl overflow-hidden border-forest/15 bg-sand/25 shadow-elegant">
           <CardContent className="flex flex-col gap-8 p-8 md:flex-row md:items-center">
@@ -147,7 +161,7 @@ const Index = () => {
       <footer className="border-t border-foreground/[0.08] bg-background text-muted-foreground">
         <div className="container mx-auto max-w-6xl px-4 py-12">
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-            <div className="md:col-span-2">
+            <div className="md:col-span-2 lg:col-span-1">
               <p className="mb-3 font-sans text-xl font-medium text-forest">LegacyBuilder</p>
               <p className="mb-4 max-w-md text-muted-foreground">{t("footer.description")}</p>
             </div>
@@ -168,6 +182,22 @@ const Index = () => {
                 <li><a className="hover:text-primary" href="#education">{t("footer.education")}</a></li>
               </ul>
             </div>
+          <div className="min-w-0">
+            <h3 className="mb-5 font-medium text-foreground">{t("proof.organisationHeading")}</h3>
+            <dl className="grid gap-6 text-sm leading-relaxed">
+              {([
+                ["proof.organisationLabel", "proof.organisationPending"],
+                ["proof.relationshipLabel", "proof.relationshipPending"],
+                ["proof.emailLabel", "proof.emailPending"],
+                ["proof.credentialLabel", "proof.credentialPending"],
+              ] as const).map(([label, value]) => (
+                <div key={label} className="min-w-0">
+                  <dt className="font-medium text-foreground">{t(label)}</dt>
+                  <dd className="mt-2 text-muted-foreground">{t(value)}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
           </div>
           <div className="mt-8 border-t border-foreground/[0.08] pt-8 text-center text-muted-foreground">
             <p>{t("footer.rights", { year: new Date().getFullYear() })}</p>

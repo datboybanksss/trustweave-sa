@@ -1,6 +1,21 @@
 import type { PublicDictionary } from "./en";
 
 export const ve: PublicDictionary = {
+  "proof.storiesHeading": "Nyambedzano ya u thoma yo vha i hani",
+  "proof.storyPending": "Hu kha ḓi lindelwa tshiṱori tsha mushumisi tsho tendelwaho.",
+  "proof.contactHeading": "Ndi nnyi ane a ḓo kwamana na inwi",
+  "proof.namePending": "Dzina ḽi kha ḓi lindela thendelo",
+  "proof.rolePending": "Mushumo u kha ḓi lindela khwaṱhisedzo",
+  "proof.contactBody": "Tshigwada tsha LegacyBuilder tshi shumisa zwidodombedzwa zwa mbudziso yaṋu u haseledza ṱhoḓea dzaṋu na maga a tevhelaho. Zwidodombedzwa zwa muthu ane a ḓo kwamana na inwi u thoma zwi kha ḓi lindela khwaṱhisedzo.",
+  "proof.organisationHeading": "Zwidodombedzwa zwa dzangano — zwi kha ḓi lindela khwaṱhisedzo",
+  "proof.organisationLabel": "Dzangano ḽine ḽa shuma ḽo khwaṱhisedzwaho",
+  "proof.organisationPending": "Dzina ḽa dzangano ḽi kha ḓi lindela khwaṱhisedzo.",
+  "proof.relationshipLabel": "Vhushaka na madzina a bindu",
+  "proof.relationshipPending": "Vhushaka na LegacyBuilder na SmartWill vhu kha ḓi lindela khwaṱhisedzo.",
+  "proof.emailLabel": "Imeili ine ya sedzwa",
+  "proof.emailPending": "U sedzwa ha imeili ya vhukwamani hu kha ḓi lindela khwaṱhisedzo.",
+  "proof.credentialLabel": "U khwaṱhisedza ndalukanyo dza phurofesheni (nga u ḓikhethela)",
+  "proof.credentialPending": "Ḽinki ya khwaṱhisedzo i kha ḓi lindela thendelo, arali zwi tshi ṱoḓea.",
   "meta.homeTitle": "LegacyBuilder | Thusedzo ya U Pulana Ndaka Afrika Tshipembe",
   "meta.trustTitle": "Mbudziso nga Vhufareli | LegacyBuilder",
   "meta.notFoundTitle": "Siatari A li a Wanikana | LegacyBuilder",

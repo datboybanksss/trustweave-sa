@@ -1,6 +1,21 @@
 import type { PublicDictionary } from "./en";
 
 export const ts: PublicDictionary = {
+  "proof.storiesHeading": "Mbulavurisano wo sungula a wu ri njani",
+  "proof.storyPending": "Ka ha rindzeriwe xitori xa mukhasimende lexi pfumeleriweke.",
+  "proof.contactHeading": "I mani loyi a nga ta tihlanganisa na wena",
+  "proof.namePending": "Vito ra ha rindzele mpfumelelo",
+  "proof.rolePending": "Ntirho wa ha rindzele ku tiyisisiwa",
+  "proof.contactBody": "Ntlawa wa LegacyBuilder wu tirhisa vuxokoxoko bya xivutiso xa wena ku burisana hi swilaveko swa wena ni magoza lama landzelaka. Vuxokoxoko bya munhu loyi a nga ta tihlanganisa na wena ku sungula bya ha rindzele ku tiyisisiwa.",
+  "proof.organisationHeading": "Vuxokoxoko bya nhlangano — bya ha rindzele ku tiyisisiwa",
+  "proof.organisationLabel": "Nhlangano lowu tirhaka lowu tiyisisiweke",
+  "proof.organisationPending": "Vito ra nhlangano ra ha rindzele ku tiyisisiwa.",
+  "proof.relationshipLabel": "Vuxaka ni mavito ya mabindzu",
+  "proof.relationshipPending": "Vuxaka na LegacyBuilder na SmartWill bya ha rindzele ku tiyisisiwa.",
+  "proof.emailLabel": "Imeyili leyi langutiwaka",
+  "proof.emailPending": "Ku langutiwa ka imeyili yo tihlanganisa ka ha rindzele ku tiyisisiwa.",
+  "proof.credentialLabel": "Ku tiyisisa swithikithana swa vutshila (hi ku hlawula)",
+  "proof.credentialPending": "Xihlanganisi xo tiyisisa xa ha rindzele mpfumelelo, loko swi fanele.",
   "meta.homeTitle": "LegacyBuilder | Nkongomiso wo Pulana Ndzhaka eAfrika Dzonga",
   "meta.trustTitle": "Xivutiso hi Thirasiti | LegacyBuilder",
   "meta.notFoundTitle": "Pheji A ri Kumiwa | LegacyBuilder",

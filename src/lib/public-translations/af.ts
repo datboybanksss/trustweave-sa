@@ -1,6 +1,21 @@
 import type { PublicDictionary } from "./en";
 
 export const af: PublicDictionary = {
+  "proof.storiesHeading": "Hoe die eerste gesprek verloop het",
+  "proof.storyPending": "Wag op ’n goedgekeurde kliëntverhaal.",
+  "proof.contactHeading": "Wie jou sal kontak",
+  "proof.namePending": "Naam wag op goedkeuring",
+  "proof.rolePending": "Rol wag op bevestiging",
+  "proof.contactBody": "Die LegacyBuilder-span gebruik jou navraagbesonderhede om jou behoeftes en die volgende stappe te bespreek. Die besonderhede van die eerste kontakpersoon wag op bevestiging.",
+  "proof.organisationHeading": "Organisasiebesonderhede — wag op verifikasie",
+  "proof.organisationLabel": "Geverifieerde bedryfsorganisasie",
+  "proof.organisationPending": "Organisasienaam wag op verifikasie.",
+  "proof.relationshipLabel": "Verhouding met die handelsmerke",
+  "proof.relationshipPending": "Verhouding met LegacyBuilder en SmartWill wag op bevestiging.",
+  "proof.emailLabel": "Gemonitorde e-pos",
+  "proof.emailPending": "Monitering van die kontak-e-pos wag op bevestiging.",
+  "proof.credentialLabel": "Verifikasie van professionele kwalifikasies (opsioneel)",
+  "proof.credentialPending": "Verifikasieskakel wag op goedkeuring, indien van toepassing.",
   "meta.homeTitle": "LegacyBuilder | Leiding oor boedelbeplanning in Suid-Afrika",
   "meta.trustTitle": "Trustnavraag | LegacyBuilder",
   "meta.notFoundTitle": "Bladsy nie gevind nie | LegacyBuilder",

@@ -1,6 +1,21 @@
 import type { PublicDictionary } from "./en";
 
 export const st: PublicDictionary = {
+  "proof.storiesHeading": "Moqoqo wa pele o ne o le jwang",
+  "proof.storyPending": "Ho sa emetswe pale ya moreki e amohetsweng.",
+  "proof.contactHeading": "Ke mang ya tla ikopanya le wena",
+  "proof.namePending": "Lebitso le sa emetse tumello",
+  "proof.rolePending": "Karolo e sa emetse netefatso",
+  "proof.contactBody": "Sehlopha sa LegacyBuilder se sebedisa dintlha tsa potso ya hao ho buisana ka ditlhoko tsa hao le mehato e latelang. Dintlha tsa motho ya tla ikopanya le wena pele di sa emetse netefatso.",
+  "proof.organisationHeading": "Dintlha tsa mokgatlo — di sa emetse netefatso",
+  "proof.organisationLabel": "Mokgatlo o sebetsang o netefaditsweng",
+  "proof.organisationPending": "Lebitso la mokgatlo le sa emetse netefatso.",
+  "proof.relationshipLabel": "Kamano le mabitso a kgwebo",
+  "proof.relationshipPending": "Kamano le LegacyBuilder le SmartWill e sa emetse netefatso.",
+  "proof.emailLabel": "Imeile e behilweng leihlo",
+  "proof.emailPending": "Ho behwa leihlo ha imeile ya puisano ho sa emetse netefatso.",
+  "proof.credentialLabel": "Netefatso ya mangolo a botsebi (ka boikgethelo)",
+  "proof.credentialPending": "Sehokelo sa netefatso se sa emetse tumello, haeba ho hlokahala.",
   "meta.homeTitle": "LegacyBuilder | Tataiso ya Rero ya Lefa Afrika Borwa",
   "meta.trustTitle": "Potso ka Traste | LegacyBuilder",
   "meta.notFoundTitle": "Leqephe Ha le a Fumanwa | LegacyBuilder",

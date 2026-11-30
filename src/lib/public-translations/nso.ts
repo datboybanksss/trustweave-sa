@@ -1,6 +1,21 @@
 import type { PublicDictionary } from "./en";
 
 export const nso: PublicDictionary = {
+  "proof.storiesHeading": "Poledišano ya mathomo e be e le bjang",
+  "proof.storyPending": "Go sa emetšwe kanegelo ya moreki ye e dumeletšwego.",
+  "proof.contactHeading": "Ke mang yo a tlago go ikgokaganya le wena",
+  "proof.namePending": "Leina le sa emetše tumelelo",
+  "proof.rolePending": "Tema e sa emetše tiišetšo",
+  "proof.contactBody": "Sehlopha sa LegacyBuilder se diriša dintlha tša potšišo ya gago go ahlaahla dinyakwa tša gago le magato a latelago. Dintlha tša motho yo a tlago go ikgokaganya le wena pele di sa emetše tiišetšo.",
+  "proof.organisationHeading": "Dintlha tša mokgatlo — di sa emetše netefatšo",
+  "proof.organisationLabel": "Mokgatlo wo o šomago wo o netefaditšwego",
+  "proof.organisationPending": "Leina la mokgatlo le sa emetše netefatšo.",
+  "proof.relationshipLabel": "Kamano le maina a kgwebo",
+  "proof.relationshipPending": "Kamano le LegacyBuilder le SmartWill e sa emetše tiišetšo.",
+  "proof.emailLabel": "Imeile ye e lekolwago",
+  "proof.emailPending": "Go lekolwa ga imeile ya kgokagano go sa emetše tiišetšo.",
+  "proof.credentialLabel": "Netefatšo ya mangwalo a boithutelo (ka boikgethelo)",
+  "proof.credentialPending": "Kgokaganyo ya netefatšo e sa emetše tumelelo, ge go hlokega.",
   "meta.homeTitle": "LegacyBuilder | Tlhahlo ya Peakanyo ya Lefa Afrika Borwa",
   "meta.trustTitle": "Potšišo ka Therasete | LegacyBuilder",
   "meta.notFoundTitle": "Letlakala ga le a Hwetšwa | LegacyBuilder",

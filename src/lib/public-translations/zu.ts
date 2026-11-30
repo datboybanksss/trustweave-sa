@@ -1,6 +1,21 @@
 import type { PublicDictionary } from "./en";
 
 export const zu: PublicDictionary = {
+  "proof.storiesHeading": "Yayinjani ingxoxo yokuqala",
+  "proof.storyPending": "Kusalindwe indaba yekhasimende egunyaziwe.",
+  "proof.contactHeading": "Ubani ozoxhumana nawe",
+  "proof.namePending": "Igama lisalinde ukugunyazwa",
+  "proof.rolePending": "Indima isalinde ukuqinisekiswa",
+  "proof.contactBody": "Ithimba le-LegacyBuilder lisebenzisa imininingwane yombuzo wakho ukuxoxa ngezidingo zakho nezinyathelo ezilandelayo. Imininingwane yomuntu ozoxhumana nawe kuqala isalinde ukuqinisekiswa.",
+  "proof.organisationHeading": "Imininingwane yenhlangano — isalinde ukuqinisekiswa",
+  "proof.organisationLabel": "Inhlangano eqhuba umsebenzi eqinisekisiwe",
+  "proof.organisationPending": "Igama lenhlangano lisalinde ukuqinisekiswa.",
+  "proof.relationshipLabel": "Ubudlelwano nemikhiqizo",
+  "proof.relationshipPending": "Ubudlelwano ne-LegacyBuilder ne-SmartWill busalinde ukuqinisekiswa.",
+  "proof.emailLabel": "I-imeyili egadiwe",
+  "proof.emailPending": "Ukugadwa kwe-imeyili yokuxhumana kusalinde ukuqinisekiswa.",
+  "proof.credentialLabel": "Ukuqinisekiswa kweziqu zobungcweti (okukhethwa)",
+  "proof.credentialPending": "Isixhumanisi sokuqinisekisa sisalinde ukugunyazwa, uma kufanele.",
   "meta.homeTitle": "LegacyBuilder | Isiqondiso Sokuhlela Ifa eNingizimu Afrika",
   "meta.trustTitle": "Umbuzo Nge-Ithrasti | LegacyBuilder",
   "meta.notFoundTitle": "Ikhasi Alitholakalanga | LegacyBuilder",

@@ -1,6 +1,21 @@
 import type { PublicDictionary } from "./en";
 
 export const tn: PublicDictionary = {
+  "proof.storiesHeading": "Puisano ya ntlha e ne e ntse jang",
+  "proof.storyPending": "Go sa emetswe kgang ya moreki e e amogetsweng.",
+  "proof.contactHeading": "Ke mang yo o tla ikgolaganyang le wena",
+  "proof.namePending": "Leina le sa emetse tetla",
+  "proof.rolePending": "Seabe se sa emetse tlhomamiso",
+  "proof.contactBody": "Setlhopha sa LegacyBuilder se dirisa dintlha tsa potso ya gago go buisana ka ditlhoko tsa gago le dikgato tse di latelang. Dintlha tsa motho yo o tla ikgolaganyang le wena pele di sa emetse tlhomamiso.",
+  "proof.organisationHeading": "Dintlha tsa mokgatlho — di sa emetse netefatso",
+  "proof.organisationLabel": "Mokgatlho o o dirang o o netefaditsweng",
+  "proof.organisationPending": "Leina la mokgatlho le sa emetse netefatso.",
+  "proof.relationshipLabel": "Kamano le maina a kgwebo",
+  "proof.relationshipPending": "Kamano le LegacyBuilder le SmartWill e sa emetse tlhomamiso.",
+  "proof.emailLabel": "Imeile e e beilweng leitlho",
+  "proof.emailPending": "Go bewa leitlho ga imeile ya kgolagano go sa emetse tlhomamiso.",
+  "proof.credentialLabel": "Netefatso ya makwalo a boitseanape (ka boikgethelo)",
+  "proof.credentialPending": "Kgokaganyo ya netefatso e sa emetse tetla, fa go tlhokega.",
   "meta.homeTitle": "LegacyBuilder | Kaelo ya Thulaganyo ya Lefa Aforika Borwa",
   "meta.trustTitle": "Potso ka Trasete | LegacyBuilder",
   "meta.notFoundTitle": "Tsebe Ga e a Bonwa | LegacyBuilder",
