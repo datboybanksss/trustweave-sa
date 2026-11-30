@@ -19,8 +19,9 @@ const bodySchema = z.object({
   fullName: z.string().trim().min(2).max(120),
   email: z.string().trim().email().max(254),
   phone: z.string().trim().max(40)
-    .regex(/^\+?[0-9\s().-]+$/)
+    .regex(/^(?:\+?[0-9\s().-]+)?$/)
     .refine((value) => {
+      if (!value) return true
       const digits = value.replace(/\D/g, '').length
       return digits >= 7 && digits <= 15
     }),
@@ -40,7 +41,11 @@ const bodySchema = z.object({
   utmSource: campaignValue,
   utmMedium: campaignValue,
   utmCampaign: campaignValue,
-}).strict()
+}).strict().superRefine((values, context) => {
+  if (values.preferredContact !== 'email' && !values.phone) {
+    context.addIssue({ code: z.ZodIssueCode.custom, path: ['phone'], message: 'Phone is required for phone or WhatsApp contact' })
+  }
+})
 
 const goalLabels = {
   family_planning: 'Planning for my family',

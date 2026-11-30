@@ -1,5 +1,12 @@
 # Trust enquiry flow
 
+## Guided public contact form
+
+- [x] Replace the existing form with topic, optional goal, and reply-detail steps in all supported languages
+- [x] Preserve submission metadata, consent, retry safety, and answer retention; prepare optional-phone server validation locally only
+- [x] Verify branches, Back, validation, duplicate prevention, and mocked outcomes on desktop/mobile; save without publishing or deploying
+- [ ] Enable email-only enquiries on the running service — blocked by the instruction not to deploy; its existing validation still requires a phone
+
 - [x] Add branded will/trust paths and route all public trust entry points to the enquiry flow
 - [x] Build the responsive, accessible trust enquiry form and privacy information
 - [x] Add private enquiry storage, server validation, retry safety, honeypot, and rate limiting

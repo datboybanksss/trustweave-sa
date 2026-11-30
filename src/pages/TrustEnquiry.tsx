@@ -10,9 +10,6 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import {
   CONTACT_METHODS,
-  PRIMARY_GOALS,
-  PROVINCES,
-  TIMEFRAMES,
   WILL_URL,
   trustEnquiryDefaults,
   trustEnquirySchema,
@@ -22,8 +19,8 @@ import { useI18n } from "@/components/i18n/I18nProvider";
 import { LanguageSelector } from "@/components/shared/LanguageSelector";
 import { BrandLogo } from "@/components/shared/BrandLogo";
 import { usePublicPageTitle } from "@/hooks/usePublicPageTitle";
+import { ENQUIRY_TOPICS, GUIDED_GOAL_MAX, prepareGuidedEnquiry, type EnquiryTopic } from "@/lib/guided-enquiry";
 
-const fieldClassName = "mt-2 flex h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:text-sm";
 const PRIVACY_EMAIL = "mylegacy@legacybuilder.co.za";
 
 const validationKeys: Record<string, string> = {
@@ -62,6 +59,10 @@ type SubmissionErrorKey = "status.genericError" | "status.networkError" | "statu
 
 export default function TrustEnquiry() {
   const [saved, setSaved] = useState(false);
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [topic, setTopic] = useState<EnquiryTopic | null>(null);
+  const [topicError, setTopicError] = useState(false);
+  const stepHeading = useRef<HTMLHeadingElement>(null);
   const [submitErrorKey, setSubmitErrorKey] = useState<SubmissionErrorKey | null>(null);
   const submissionKey = useRef(crypto.randomUUID());
   const submissionInFlight = useRef(false);
@@ -74,13 +75,28 @@ export default function TrustEnquiry() {
     handleSubmit,
     reset,
     watch,
+    trigger,
     formState: { errors, isSubmitting },
   } = useForm<TrustEnquiryFormValues>({
     resolver: zodResolver(trustEnquirySchema),
-    defaultValues: trustEnquiryDefaults,
+    defaultValues: { ...trustEnquiryDefaults, primaryGoal: "guidance", preferredContact: "email" },
     shouldFocusError: true,
   });
   const messageLength = watch("message")?.length ?? 0;
+  const preferredContact = watch("preferredContact");
+  const goalKey = topic === "trust" ? "guided.goalTrust" : topic === "will" ? "guided.goalWill" : topic === "options" ? "guided.goalOptions" : "guided.goalOther";
+
+  useEffect(() => { stepHeading.current?.focus({ preventScroll: true }); }, [step, saved]);
+  useEffect(() => { void trigger("phone"); }, [preferredContact, trigger]);
+
+  const advance = async () => {
+    if (step === 1) {
+      if (!topic) { setTopicError(true); return; }
+      setStep(2);
+    } else if (step === 2 && await trigger("message", { shouldFocus: true })) {
+      setStep(3);
+    }
+  };
 
   useEffect(() => {
     if (window.location.hash !== "#privacy-information") return;
@@ -91,7 +107,7 @@ export default function TrustEnquiry() {
   }, []);
 
   const onSubmit = async (values: TrustEnquiryFormValues) => {
-    if (submissionInFlight.current) return;
+    if (submissionInFlight.current || !topic || step !== 3) return;
     submissionInFlight.current = true;
     setSubmitErrorKey(null);
 
@@ -99,7 +115,7 @@ export default function TrustEnquiry() {
       const searchParams = new URLSearchParams(window.location.search);
       const { data, error } = await supabase.functions.invoke("submit-trust-enquiry", {
         body: {
-          ...values,
+          ...prepareGuidedEnquiry(topic, values),
           preferredLanguage: lang,
           submissionKey: submissionKey.current,
           sourcePage: window.location.pathname === "/trust-builder" ? "/trust-builder" : "/trust-enquiry",
@@ -158,17 +174,17 @@ export default function TrustEnquiry() {
             <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-forest text-sand">
               <ShieldCheck className="h-6 w-6" aria-hidden="true" />
             </div>
-            <h1 className="font-regular text-4xl tracking-tight text-forest md:text-5xl">{t("form.title")}</h1>
-            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{t("form.intro")}</p>
+            <h1 className="font-regular text-4xl tracking-tight text-forest md:text-5xl">{t("guided.title")}</h1>
+            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{t("guided.intro")}</p>
           </div>
         </section>
 
-        <section className="container mx-auto max-w-3xl px-4 py-10 md:py-14" aria-label={t("form.sectionAria")}>
+        <section className="container mx-auto max-w-3xl px-4 py-10 md:py-14" aria-label={t("guided.title")}>
           {saved ? (
             <Card className="border-forest/20 bg-sand/20" role="status" aria-live="polite">
               <CardContent className="p-8 text-center md:p-12">
                 <CheckCircle2 className="mx-auto h-14 w-14 text-forest" aria-hidden="true" />
-                <h2 className="mt-6 font-regular text-3xl text-forest">{t("status.successTitle")}</h2>
+                <h2 ref={stepHeading} tabIndex={-1} className="mt-6 font-regular text-3xl text-forest focus:outline-none">{t("status.successTitle")}</h2>
                 <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">{t("status.successBody")}</p>
                 <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                   <Button asChild className="bg-forest text-sand hover:bg-forest/90">
@@ -185,68 +201,78 @@ export default function TrustEnquiry() {
           ) : (
             <Card className="border-forest/15 shadow-elegant">
               <CardContent className="p-5 sm:p-8 md:p-10">
-                <form onSubmit={handleSubmit(onSubmit)} noValidate>
-                  <div className="grid gap-6 sm:grid-cols-2">
-                    <div className="sm:col-span-2">
-                      <label htmlFor="fullName" className="font-medium">{t("form.fullName")} <span className="text-destructive" aria-hidden="true">*</span></label>
-                      <Input id="fullName" autoComplete="name" className="mt-2 h-11" aria-invalid={Boolean(errors.fullName)} aria-describedby={errors.fullName ? "fullName-error" : undefined} {...register("fullName")} />
-                      <FieldError id="fullName-error" message={errors.fullName?.message} />
-                    </div>
-                    <div>
-                      <label htmlFor="email" className="font-medium">{t("form.email")} <span className="text-destructive" aria-hidden="true">*</span></label>
-                      <Input id="email" type="email" inputMode="email" autoComplete="email" className="mt-2 h-11" aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "email-error" : undefined} {...register("email")} />
-                      <FieldError id="email-error" message={errors.email?.message} />
-                    </div>
-                    <div>
-                      <label htmlFor="phone" className="font-medium">{t("form.phone")} <span className="text-destructive" aria-hidden="true">*</span></label>
-                      <Input id="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder={t("form.phonePlaceholder")} className="mt-2 h-11" aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? "phone-error" : undefined} {...register("phone")} />
-                      <FieldError id="phone-error" message={errors.phone?.message} />
-                    </div>
-                    <div className="sm:col-span-2">
-                      <label htmlFor="primaryGoal" className="font-medium">{t("form.primaryGoal")} <span className="text-destructive" aria-hidden="true">*</span></label>
-                      <select id="primaryGoal" className={fieldClassName} aria-invalid={Boolean(errors.primaryGoal)} aria-describedby={errors.primaryGoal ? "primaryGoal-error" : undefined} {...register("primaryGoal")}>
-                        <option value="">{t("form.chooseOne")}</option>
-                        {PRIMARY_GOALS.map((goal) => <option key={goal.value} value={goal.value}>{t(goal.translationKey)}</option>)}
-                      </select>
-                      <FieldError id="primaryGoal-error" message={errors.primaryGoal?.message} />
-                    </div>
-                    <fieldset className="sm:col-span-2" aria-describedby={errors.preferredContact ? "preferredContact-error" : undefined}>
-                      <legend className="font-medium">{t("form.preferredContact")} <span className="text-destructive" aria-hidden="true">*</span></legend>
-                      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                        {CONTACT_METHODS.map((method) => (
-                          <label key={method.value} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md border border-input px-4 py-3 transition-colors hover:bg-sand/30">
-                            <input type="radio" value={method.value} className="h-4 w-4 accent-forest" {...register("preferredContact")} />
-                            <span>{t(method.translationKey)}</span>
-                          </label>
-                        ))}
-                      </div>
-                      <FieldError id="preferredContact-error" message={errors.preferredContact?.message} />
-                    </fieldset>
-                    <div>
-                      <label htmlFor="province" className="font-medium">{t("form.province")} <span className="font-normal text-muted-foreground">{t("common.optional")}</span></label>
-                      <select id="province" className={fieldClassName} {...register("province")}>
-                        <option value="">{t("form.chooseProvince")}</option>
-                        {PROVINCES.map((province) => <option key={province.value} value={province.value}>{t(province.translationKey)}</option>)}
-                      </select>
-                    </div>
-                    <div>
-                      <label htmlFor="intendedTimeframe" className="font-medium">{t("form.intendedTimeframe")} <span className="font-normal text-muted-foreground">{t("common.optional")}</span></label>
-                      <select id="intendedTimeframe" className={fieldClassName} {...register("intendedTimeframe")}>
-                        <option value="">{t("form.chooseTimeframe")}</option>
-                        {TIMEFRAMES.map((timeframe) => <option key={timeframe.value} value={timeframe.value}>{t(timeframe.translationKey)}</option>)}
-                      </select>
-                    </div>
-                    <div className="sm:col-span-2">
-                      <div className="flex items-end justify-between gap-4">
-                        <label htmlFor="message" className="font-medium">{t("form.message")} <span className="font-normal text-muted-foreground">{t("common.optional")}</span></label>
-                        <span className="shrink-0 text-xs text-muted-foreground" aria-live="polite">{t("form.messageCounter", { count: messageLength, max: 2000 })}</span>
-                      </div>
-                      <Textarea id="message" rows={5} maxLength={2000} className="mt-2" aria-invalid={Boolean(errors.message)} aria-describedby="message-guidance message-error" {...register("message")} />
-                      <p id="message-guidance" className="mt-2 text-sm text-muted-foreground">{t("form.messageGuidance")}</p>
-                      <FieldError id="message-error" message={errors.message?.message} />
-                    </div>
+                <form onSubmit={(event) => {
+                  if (step !== 3) { event.preventDefault(); void advance(); }
+                  else { void handleSubmit(onSubmit)(event); }
+                }} noValidate>
+                  <p className="text-sm font-medium text-forest" aria-live="polite">{t("guided.progress", { step, total: 3 })}</p>
+                  <div className="mt-3 flex gap-2" aria-hidden="true">
+                    {[1, 2, 3].map((number) => <span key={number} className={`h-1 flex-1 rounded-full ${number <= step ? "bg-forest" : "bg-muted"}`} />)}
                   </div>
+                  <h2 ref={stepHeading} tabIndex={-1} className="mt-7 break-words font-regular text-2xl text-forest focus:outline-none">
+                    {step === 1 ? t("guided.topicQuestion") : step === 2 ? t(goalKey) : t("guided.reply")}
+                  </h2>
+                  <fieldset disabled={isSubmitting} className="mt-6 min-w-0">
+                    {step === 1 && (
+                      <fieldset aria-describedby={topicError ? "topic-error" : undefined}>
+                        <legend className="sr-only">{t("guided.topicQuestion")}</legend>
+                        <div className="grid gap-3">
+                          {ENQUIRY_TOPICS.map((entry) => (
+                            <label key={entry.value} className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-md border px-4 py-3 transition-colors focus-within:ring-2 focus-within:ring-ring ${topic === entry.value ? "border-forest bg-sand/35" : "border-input hover:bg-sand/20"}`}>
+                              <input type="radio" name="topic" value={entry.value} checked={topic === entry.value} onChange={() => { setTopic(entry.value); setTopicError(false); }} className="h-4 w-4 shrink-0 accent-forest" aria-invalid={topicError} />
+                              <span>{t(entry.translationKey)}</span>
+                            </label>
+                          ))}
+                        </div>
+                        {topicError && <p id="topic-error" role="alert" className="mt-2 text-sm text-destructive">{t("guided.topicRequired")}</p>}
+                      </fieldset>
+                    )}
+                    {step === 2 && (
+                      <div>
+                        <div className="flex flex-wrap items-end justify-between gap-2">
+                          <label htmlFor="message" className="sr-only">{t(goalKey)}</label>
+                          <span className="text-muted-foreground">{t("common.optional")}</span>
+                          <span className="text-xs text-muted-foreground" aria-live="polite">{t("form.messageCounter", { count: messageLength, max: GUIDED_GOAL_MAX })}</span>
+                        </div>
+                        <Textarea id="message" rows={5} maxLength={GUIDED_GOAL_MAX} className="mt-2" aria-invalid={Boolean(errors.message)} aria-describedby="message-guidance message-error" {...register("message")} />
+                        <p id="message-guidance" className="mt-2 text-sm text-muted-foreground">{t("form.messageGuidance")}</p>
+                        <FieldError id="message-error" message={errors.message?.message} />
+                        {topic === "will" && <a href={WILL_URL} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-forest underline underline-offset-4">{t("common.createMyWill")} <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" /></a>}
+                      </div>
+                    )}
+                    {step === 3 && (
+                      <div className="grid gap-6">
+                        <div>
+                          <label htmlFor="fullName" className="font-medium">{t("form.fullName")} <span className="text-destructive" aria-hidden="true">*</span></label>
+                          <Input id="fullName" autoComplete="name" maxLength={120} className="mt-2 h-11" aria-invalid={Boolean(errors.fullName)} aria-describedby={errors.fullName ? "fullName-error" : undefined} {...register("fullName")} />
+                          <FieldError id="fullName-error" message={errors.fullName?.message} />
+                        </div>
+                        <div>
+                          <label htmlFor="email" className="font-medium">{t("form.email")} <span className="text-destructive" aria-hidden="true">*</span></label>
+                          <Input id="email" type="email" inputMode="email" autoComplete="email" maxLength={254} className="mt-2 h-11" aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "email-error" : undefined} {...register("email")} />
+                          <FieldError id="email-error" message={errors.email?.message} />
+                        </div>
+                        <fieldset aria-describedby={errors.preferredContact ? "preferredContact-error" : undefined}>
+                          <legend className="font-medium">{t("form.preferredContact")}</legend>
+                          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                            {CONTACT_METHODS.map((method) => (
+                              <label key={method.value} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md border border-input px-4 py-3 focus-within:ring-2 focus-within:ring-ring hover:bg-sand/30">
+                                <input type="radio" value={method.value} className="h-4 w-4 shrink-0 accent-forest" {...register("preferredContact")} />
+                                <span>{t(method.translationKey)}</span>
+                              </label>
+                            ))}
+                          </div>
+                          <FieldError id="preferredContact-error" message={errors.preferredContact?.message} />
+                        </fieldset>
+                        <div>
+                          <label htmlFor="phone" className="font-medium">{t("form.phone")} {preferredContact === "email" ? <span className="font-normal text-muted-foreground">{t("common.optional")}</span> : <span className="text-destructive" aria-hidden="true">*</span>}</label>
+                          <Input id="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={40} placeholder={t("form.phonePlaceholder")} className="mt-2 h-11" aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? "phone-error" : undefined} {...register("phone")} />
+                          <FieldError id="phone-error" message={errors.phone?.message} />
+                        </div>
+                      </div>
+                    )}
 
+                  <div hidden={step !== 3}>
                   <div className="mt-7 rounded-lg bg-sand/35 p-4 text-sm leading-relaxed text-muted-foreground">
                     <p>
                       <strong className="text-foreground">{t("form.privacyPrefix")}</strong> {t("form.privacyBody")}{" "}
@@ -263,6 +289,8 @@ export default function TrustEnquiry() {
                     <FieldError id="consent-error" message={errors.consent?.message} />
                   </div>
 
+                  </div>
+
                   <div className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
                     <label htmlFor="website">{t("form.website")}</label>
                     <input id="website" type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
@@ -272,9 +300,14 @@ export default function TrustEnquiry() {
                     {submitErrorKey && <p role="alert" className="mt-6 rounded-md border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">{t(submitErrorKey)}</p>}
                   </div>
 
-                  <Button type="submit" size="lg" disabled={isSubmitting} className="mt-8 w-full bg-forest text-sand hover:bg-forest/90">
-                    {isSubmitting ? <><Loader2 className="animate-spin" aria-hidden="true" /> {t("form.sending")}</> : t("form.submit")}
-                  </Button>
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    {step > 1 && <Button type="button" variant="outline" disabled={isSubmitting} onClick={() => setStep(step === 3 ? 2 : 1)} className="min-h-11 gap-2"><ArrowLeft aria-hidden="true" />{t("guided.back")}</Button>}
+                    {step === 2 && <Button type="button" variant="ghost" onClick={() => { if (messageLength === 0) setStep(3); else void advance(); }} className="min-h-11">{t("guided.skip")}</Button>}
+                    <Button type="submit" size="lg" disabled={isSubmitting} className="h-auto min-h-11 min-w-0 flex-1 whitespace-normal bg-forest text-sand hover:bg-forest/90">
+                      {isSubmitting ? <><Loader2 className="shrink-0 animate-spin" aria-hidden="true" /> {t("form.sending")}</> : step === 3 ? t("form.submit") : t("guided.next")}
+                    </Button>
+                  </div>
+                  </fieldset>
                 </form>
               </CardContent>
             </Card>

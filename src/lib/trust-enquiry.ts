@@ -55,8 +55,9 @@ export const trustEnquirySchema = z.object({
     .string()
     .trim()
     .max(40, "Please use 40 characters or fewer.")
-    .regex(/^\+?[0-9\s().-]+$/, "Use digits, spaces, and an optional international + prefix.")
+    .regex(/^(?:\+?[0-9\s().-]+)?$/, "Use digits, spaces, and an optional international + prefix.")
     .refine((value) => {
+      if (!value) return true;
       const digitCount = value.replace(/\D/g, "").length;
       return digitCount >= 7 && digitCount <= 15;
     }, "Enter a valid phone number with 7 to 15 digits."),
@@ -75,6 +76,10 @@ export const trustEnquirySchema = z.object({
     message: "Please agree so that LegacyBuilder can respond to your enquiry.",
   }),
   website: z.string().max(200).optional(),
+}).superRefine((values, context) => {
+  if (values.preferredContact !== "email" && !values.phone) {
+    context.addIssue({ code: z.ZodIssueCode.custom, path: ["phone"], message: "Enter a valid phone number with 7 to 15 digits." });
+  }
 });
 
 export type TrustEnquiryFormValues = z.infer<typeof trustEnquirySchema>;

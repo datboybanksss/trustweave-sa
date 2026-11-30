@@ -1,6 +1,7 @@
 // @ts-expect-error Bun supplies this module when running the test file with `bun test`.
 import { describe, expect, it } from "bun:test";
 import { preferredLanguageSchema, trustEnquiryDefaults, trustEnquirySchema } from "../src/lib/trust-enquiry";
+import { ENQUIRY_TOPICS, GUIDED_GOAL_MAX, prepareGuidedEnquiry } from "../src/lib/guided-enquiry";
 
 const validEnquiry = {
   ...trustEnquiryDefaults,
@@ -14,6 +15,37 @@ const validEnquiry = {
 };
 
 describe("trust enquiry validation", () => {
+  it("allows a blank optional phone for email replies", () => {
+    expect(trustEnquirySchema.safeParse({ ...validEnquiry, preferredContact: "email", phone: "" }).success).toBe(true);
+  });
+
+  it("requires a phone for a callback", () => {
+    expect(trustEnquirySchema.safeParse({ ...validEnquiry, preferredContact: "phone", phone: "" }).success).toBe(false);
+  });
+
+  it("requires a phone for WhatsApp replies", () => {
+    expect(trustEnquirySchema.safeParse({ ...validEnquiry, preferredContact: "whatsapp", phone: "" }).success).toBe(false);
+  });
+
+  it("maps all four topics into the existing message without losing the visitor's goal", () => {
+    const labels = ["Planning a trust", "Preparing a will", "Understanding my options", "Something else"];
+    ENQUIRY_TOPICS.forEach((topic, index) => {
+      const payload = prepareGuidedEnquiry(topic.value, { ...validEnquiry, message: "My original goal" });
+      expect(payload.message).toBe(`Topic: ${labels[index]}\n\nMy original goal`);
+      expect(payload.primaryGoal).toBe("guidance");
+      expect(payload.fullName).toBe("TEST Thandi Example");
+      expect(payload.consent).toBe(true);
+    });
+  });
+
+  it("allows skipping the goal without inventing visitor content", () => {
+    expect(prepareGuidedEnquiry("other", { ...validEnquiry, message: "" }).message).toBe("Topic: Something else");
+  });
+
+  it("keeps the topic and maximum goal within the existing 2,000-character limit", () => {
+    expect(prepareGuidedEnquiry("options", { ...validEnquiry, message: "a".repeat(GUIDED_GOAL_MAX) }).message?.length).toBeLessThanOrEqual(2000);
+    expect(() => prepareGuidedEnquiry("options", { ...validEnquiry, message: "a".repeat(GUIDED_GOAL_MAX + 1) })).toThrow();
+  });
   it("accepts South African and international phone formats with spaces", () => {
     expect(trustEnquirySchema.safeParse(validEnquiry).success).toBe(true);
     expect(
