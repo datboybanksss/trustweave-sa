@@ -16,8 +16,7 @@ import {
   type TrustEnquiryFormValues,
 } from "@/lib/trust-enquiry";
 import { useI18n } from "@/components/i18n/I18nProvider";
-import { LanguageSelector } from "@/components/shared/LanguageSelector";
-import { BrandLogo } from "@/components/shared/BrandLogo";
+import { ResponsiveNavigation } from "@/components/shared/ResponsiveNavigation";
 import { usePublicPageTitle } from "@/hooks/usePublicPageTitle";
 import { ENQUIRY_TOPICS, GUIDED_GOAL_MAX, prepareGuidedEnquiry, type EnquiryTopic } from "@/lib/guided-enquiry";
 
@@ -147,26 +146,8 @@ export default function TrustEnquiry() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b border-forest/10 bg-sand/35">
-        <div className="container mx-auto flex min-h-20 flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <Link
-            to="/"
-            aria-label={t("nav.homeAria")}
-            className="inline-flex items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          >
-            <BrandLogo />
-          </Link>
-          <div className="flex items-center gap-2">
-            <LanguageSelector className="px-3" />
-            <Button asChild variant="ghost" className="h-10 gap-2 px-3 text-forest hover:bg-sand hover:text-forest">
-              <Link to="/" aria-label={t("nav.backHome")}>
-                <ArrowLeft aria-hidden="true" /> <span className="hidden sm:inline">{t("nav.backHome")}</span>
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </header>
+    <div className="public-site min-h-screen bg-background">
+      <ResponsiveNavigation />
 
       <main>
         <section className="border-b border-forest/10 bg-sand/20">
@@ -174,7 +155,7 @@ export default function TrustEnquiry() {
             <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-forest text-sand">
               <ShieldCheck className="h-6 w-6" aria-hidden="true" />
             </div>
-            <h1 className="font-regular text-4xl tracking-tight text-forest md:text-5xl">{t("guided.title")}</h1>
+            <h1 className="font-newsreader text-4xl font-medium text-forest md:text-5xl">{t("guided.title")}</h1>
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{t("guided.intro")}</p>
           </div>
         </section>

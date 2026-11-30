@@ -1,5 +1,10 @@
 # Trust enquiry flow
 
+## Shared floating public header
+
+- [x] Apply one inset glass header and coordinated accessible navigation panel to homepage and enquiry, preserving branding, links, translations, forms, and proof placeholders
+- [x] Verify 360/390/768/1366/1440px with English/Afrikaans/isiZulu/Xitsonga labels, centred logo, focus/Escape/outside/route close, short-height scrolling/reduced motion, 11-locale proof/form checks, 25 tests, and preview build; save without publishing
+
 ## Pending public proof placeholders
 
 - [x] Add clearly pending trust/will stories, first-contact identity, and operating-organisation details in all 11 languages without invented proof or links

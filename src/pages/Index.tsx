@@ -13,7 +13,7 @@ const Index = () => {
   usePublicPageTitle("meta.homeTitle");
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="public-site min-h-screen bg-background">
       <ResponsiveNavigation />
       <Hero />
 

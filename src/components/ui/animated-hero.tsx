@@ -8,7 +8,7 @@ import { EstatePaperwork } from "./estate-paperwork";
 function Hero() {
   const { t } = useI18n();
   return (
-    <section className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-16 lg:min-h-[min(720px,calc(100svh-224px))] lg:grid-cols-[1.1fr_1fr] lg:gap-10">
+    <section className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 py-16 lg:min-h-[min(720px,calc(100svh-224px))] lg:grid-cols-[1.1fr_1fr] lg:gap-10">
       <div className="min-w-0 animate-fade-in text-left">
         <h1 className="break-words font-newsreader text-4xl font-normal leading-[1.05] tracking-[-0.02em] sm:text-5xl md:text-6xl lg:text-[64px]">
           <span className="block text-foreground">{t("hero.titleToday")}</span>
