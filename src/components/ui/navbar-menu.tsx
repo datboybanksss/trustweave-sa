@@ -70,7 +70,7 @@ export const Menu = ({
   return (
     <nav
       onMouseLeave={() => setActive(null)} // resets the state
-      className="relative rounded-full border border-transparent dark:bg-black/80 dark:border-white/[0.2] bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60 supports-[backdrop-filter]:dark:bg-black/60 shadow-input flex justify-center space-x-4 px-8 py-6"
+      className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-6 px-4"
     >
       {children}
     </nav>

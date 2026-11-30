@@ -1,5 +1,11 @@
 # Trust enquiry flow
 
+## Public homepage polish
+
+- [x] Apply warm forest/neutral theme, quiet sticky navigation, and serif split hero with decorative paperwork
+- [x] Refine section spacing, card typography, and the connected steps; preserve all links, keys, logo, and enquiry logic
+- [x] Verify desktop/mobile layouts, contrast, language switching, and existing tests; save without publishing or deploying
+
 ## Guided public contact form
 
 - [x] Replace the existing form with topic, optional goal, and reply-detail steps in all supported languages

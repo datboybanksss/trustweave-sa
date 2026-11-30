@@ -22,8 +22,8 @@ export const publicEnglish = {
   "common.returnHome": "Return home",
   "common.optional": "(optional)",
 
-  "hero.titleToday": "Plan today.",
-  "hero.titleLegacy": "Build a lasting legacy.",
+  "hero.titleToday": "Plan today",
+  "hero.titleLegacy": "Build a lasting legacy",
   "hero.subtitle": "Create your will online, explore trust planning, and take practical steps towards your family’s future.",
 
   "paths.willTitle": "Create your will online",
@@ -158,7 +158,7 @@ export const publicEnglish = {
   "privacy.body2": "Please share only what is relevant. Do not send ID numbers, banking details, passwords, or documents through this form.",
   "privacy.body3": "To ask about, correct, or request deletion of the information in your enquiry, contact",
 
-  "notFound.message": "Oops! Page not found",
+  "notFound.message": "Page not found",
 } as const;
 
 export type PublicTranslationKey = keyof typeof publicEnglish;

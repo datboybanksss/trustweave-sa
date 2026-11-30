@@ -21,8 +21,8 @@ export const af: PublicDictionary = {
   "common.enquireTrust": "Doen navraag oor ’n trust",
   "common.returnHome": "Keer tuis toe",
   "common.optional": "(opsioneel)",
-  "hero.titleToday": "Beplan vandag.",
-  "hero.titleLegacy": "Bou ’n blywende nalatenskap.",
+  "hero.titleToday": "Beplan vandag",
+  "hero.titleLegacy": "Bou ’n blywende nalatenskap",
   "hero.subtitle": "Stel jou testament aanlyn op, verken trustbeplanning en neem praktiese stappe vir jou gesin se toekoms.",
   "paths.willTitle": "Stel jou testament aanlyn op",
   "paths.willBody": "Gaan voort na SmartWill se aanlyn testamentdiens om jou testament op te stel. Die diens maak in ’n nuwe oortjie oop.",
@@ -145,5 +145,5 @@ export const af: PublicDictionary = {
   "privacy.body1": "Ons versamel die besonderhede wat jy invul sodat die LegacyBuilder-span jou trustnavraag kan verstaan en jou op jou voorkeurmanier kan kontak.",
   "privacy.body2": "Deel asseblief net wat relevant is. Moenie ID-nommers, bankbesonderhede, wagwoorde of dokumente deur hierdie vorm stuur nie.",
   "privacy.body3": "Kontak mylegacy@legacybuilder.co.za indien jy navrae oor jou persoonlike inligting het of wil versoek dat dit reggestel of verwyder word.",
-  "notFound.message": "Oeps! Bladsy nie gevind nie",
+  "notFound.message": "Bladsy nie gevind nie",
 };

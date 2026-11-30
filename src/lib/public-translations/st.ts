@@ -21,8 +21,8 @@ export const st: PublicDictionary = {
   "common.enquireTrust": "Botsa ka traste",
   "common.returnHome": "Kgutla hae",
   "common.optional": "(ha ho a tlameha)",
-  "hero.titleToday": "Rera kajeno.",
-  "hero.titleLegacy": "Aha lefa le le tla lula nako e telele.",
+  "hero.titleToday": "Rera kajeno",
+  "hero.titleLegacy": "Aha lefa le le tla lula nako e telele",
   "hero.subtitle": "Etsa wili ya hao inthaneteng, hlahloba morero wa traste, o nke mehato e maleba bakeng sa bokamoso ba lelapa la hao.",
   "paths.willTitle": "Etsa wili ya hao inthaneteng",
   "paths.willBody": "Tswela pele ho tshebeletso ya SmartWill ya wili inthaneteng ho etsa wili ya hao. Tshebeletso ena e bula thepung e ncha.",
@@ -145,5 +145,5 @@ export const st: PublicDictionary = {
   "privacy.body1": "Re bokella dintlha tseo o di kenang hore sehlopha sa LegacyBuilder se utlwisise mme se arabe potso ya hao ka traste ka mokgwa oo o o kgethileng wa dikgokahano.",
   "privacy.body2": "Arolelana feela ka se hlokahalang. Se romele dinomoro tsa ID, dintlha tsa banka, diphasewete kapa ditokomane ka foromo ena.",
   "privacy.body3": "Ho botsa, ho lokisa kapa ho kopa ho tloswa ha dintlha tsa potso ya hao, ikopanye le",
-  "notFound.message": "Oho! Leqephe ha le a fumanwa",
+  "notFound.message": "Leqephe ha le a fumanwa",
 };

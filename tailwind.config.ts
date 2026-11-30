@@ -19,6 +19,7 @@ export default {
 		},
 		extend: {
 			fontFamily: {
+				newsreader: ["Newsreader", "Georgia", "serif"],
 				display: ["Playfair Display", "serif"],
 				sans: ["Inter", "system-ui", "sans-serif"],
 			},
@@ -68,6 +69,7 @@ export default {
 				},
 				forest: 'hsl(var(--forest))',
 				sand: 'hsl(var(--sand))',
+				paper: 'hsl(var(--paper))',
 				success: {
 					DEFAULT: 'hsl(var(--success))',
 					foreground: 'hsl(var(--primary-foreground))'

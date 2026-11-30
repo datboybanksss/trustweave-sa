@@ -21,8 +21,8 @@ export const ve: PublicDictionary = {
   "common.enquireTrust": "Vhudzisani nga vhufareli",
   "common.returnHome": "Humelani hayani",
   "common.optional": "(a zwo a todea)",
-  "hero.titleToday": "Pulanani namusi.",
-  "hero.titleLegacy": "Fhatani ndaka ye ya do dzula lwa tshifhinga tshilapfu.",
+  "hero.titleToday": "Pulanani namusi",
+  "hero.titleLegacy": "Fhatani ndaka ye ya do dzula lwa tshifhinga tshilapfu",
   "hero.subtitle": "Itani wiḽi yanu inthanetheni, sedzulusani u pulanwa ha vhufareli, nahone ni dje maga o shumaho a vhudzisa ha muṱa wanu.",
   "paths.willTitle": "Itani wiḽi yanu inthanetheni",
   "paths.willBody": "Iseredzani kha tshirendedzo ya SmartWill ya wiḽi inthanetheni u ita wiḽi yanu. Tshirendedzo iyi i vula thebhu ntswa.",
@@ -145,5 +145,5 @@ export const ve: PublicDictionary = {
   "privacy.body1": "Ri kuvhanganya zwidodombedzwa zwe na dzhenisa uri tshiimu tsha LegacyBuilder tshi pfesesese nahone tshi fhindule mbudziso yanu nga vhufareli nga ndila ye na nanga ya vhukwamani.",
   "privacy.body2": "Kovhelanani fhedzi nga zwo teaho. Ni songo rumela nomboro dza ID, zwidodombedzwa zwa bannga, phasiwede kana manwalo nga fomo iyi.",
   "privacy.body3": "U vhudzisa, u khwinisa kana u humbela u thuthiswa ha zwidodombedzwa zwa mbudziso yanu, kwamani na",
-  "notFound.message": "E! Siatari a li a wanikana",
+  "notFound.message": "Siatari a li a wanikana",
 };

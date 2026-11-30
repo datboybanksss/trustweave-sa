@@ -21,8 +21,8 @@ export const nr: PublicDictionary = {
   "common.enquireTrust": "Buza nge-ithrasti",
   "common.returnHome": "Buyela ekhaya",
   "common.optional": "(okungakhethwa)",
-  "hero.titleToday": "Hlela namhlanje.",
-  "hero.titleLegacy": "Akha ifa elizakuhlala isikhathi eside.",
+  "hero.titleToday": "Hlela namhlanje",
+  "hero.titleLegacy": "Akha ifa elizakuhlala isikhathi eside",
   "hero.subtitle": "Lungisa incwadi yelifa yakho nge-inthanethi, hlolisisa ukuhlela ithrasti, bese uthatha amanyathelo asebenzayo ngekusasa lomndeni wakho.",
   "paths.willTitle": "Lungisa incwadi yelifa yakho nge-inthanethi",
   "paths.willBody": "Qhubeka kumsebenzi we-SmartWill wokulungisa incwadi yelifa nge-inthanethi. Lo msebenzi uvula kuthebhu etjha.",
@@ -145,5 +145,5 @@ export const nr: PublicDictionary = {
   "privacy.body1": "Sibuthelela imininingwane oyifakako ukuze ithimba le-LegacyBuilder liqonde begodu liphendule umbuzo wakho nge-ithrasti ngendlela oyikhethileko yokuthintana.",
   "privacy.body2": "Yabelana kwaphela ngokufaneleko. Ungathumi iinomboro ze-ID, imininingwane yasebhange, amaphasiwedi noma amadokhumenti ngaleli fomu.",
   "privacy.body3": "Ukuze ubuze, ulungise noma ucele ukususwa kwemininingwane yombuzo wakho, thintana no",
-  "notFound.message": "Hawu! Ikhasi alitholakalanga",
+  "notFound.message": "Ikhasi alitholakalanga",
 };

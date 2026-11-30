@@ -21,8 +21,8 @@ export const nso: PublicDictionary = {
   "common.enquireTrust": "Botšiša ka therasete",
   "common.returnHome": "Boela gae",
   "common.optional": "(ga go a patelega)",
-  "hero.titleToday": "Rulaganya lehono.",
-  "hero.titleLegacy": "Aga lefa le le tla šomago lebaka le letelele.",
+  "hero.titleToday": "Rulaganya lehono",
+  "hero.titleLegacy": "Aga lefa le le tla šomago lebaka le letelele",
   "hero.subtitle": "Tlhama wili ya gago inthaneteng, nyakišiša peakanyo ya therasete, gomme o tšee magato a maleba a bokamoso bja lapa la gago.",
   "paths.willTitle": "Tlhama wili ya gago inthaneteng",
   "paths.willBody": "Tšwela pele go tirelo ya SmartWill ya wili inthaneteng gore o tlhame wili ya gago. Tirelo ye e bula thepheng e mpsha.",
@@ -145,5 +145,5 @@ export const nso: PublicDictionary = {
   "privacy.body1": "Re kgobokanya tshedimošo ye o e tsenyago gore sehlopha sa LegacyBuilder se kwešiše gomme se arabe potšišo ya gago ka therasete ka mokgwa wa kkgokagano wo o o kgethilego.",
   "privacy.body2": "Abelana fela ka seo se swanetšego. O se romele dinomoro tša ID, tshedimošo ya pankeng, mafoko a sephiri goba ditokomane ka foromo ye.",
   "privacy.body3": "Go botšiša, go lokiša goba go kgopela phumolo ya tshedimošo ya potšišo ya gago, ikgokaganye le",
-  "notFound.message": "Aowa! Letlakala ga le a hwetšwa",
+  "notFound.message": "Letlakala ga le a hwetšwa",
 };

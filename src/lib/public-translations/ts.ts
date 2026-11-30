@@ -21,8 +21,8 @@ export const ts: PublicDictionary = {
   "common.enquireTrust": "Vutisa hi thirasiti",
   "common.returnHome": "Vuyela ekhaya",
   "common.optional": "(a swi bohi)",
-  "hero.titleToday": "Pulana namuntlha.",
-  "hero.titleLegacy": "Aka ndzhaka leyi nga ta tshama nkarhi wo leha.",
+  "hero.titleToday": "Pulana namuntlha",
+  "hero.titleLegacy": "Aka ndzhaka leyi nga ta tshama nkarhi wo leha",
   "hero.subtitle": "Tsala papilandzhaka ya wena eka inthanet, lavisisa ku pulana ka thirasiti, kutani u teka magoza lama tirhaka eka nkarhi lowu taka wa ndyangu wa wena.",
   "paths.willTitle": "Tsala papilandzhaka ya wena eka inthanet",
   "paths.willBody": "Yisa emahlweni eka vukorhokeri bya SmartWill bya papilandzhaka eka inthanet ku tsala papilandzhaka ya wena. Vukorhokeri lebyi byi pfula thebhu yintshwa.",
@@ -145,5 +145,5 @@ export const ts: PublicDictionary = {
   "privacy.body1": "Hi hlengeleta vuxokoxoko lebyi u byi nghenisaka leswaku ntlawa wa LegacyBuilder wu swi twisisa naswona wu hlamule xivutiso xa wena hi thirasiti hi ndlela leyi u yi hlawuleke ya vutihlanganisi.",
   "privacy.body2": "Avelana ntsena hi leswi faneleke. U nga rhumeli tinomboro ta ID, vuxokoxoko bya bangi, mapasiwedi kumbe matsalwa hi fomo leyi.",
   "privacy.body3": "Ku vutisa, ku lulamisa kumbe ku kombela ku susiwa ka vuxokoxoko bya xivutiso xa wena, tihlanganisa na",
-  "notFound.message": "E-e! Pheji a ri kumiwa",
+  "notFound.message": "Pheji a ri kumiwa",
 };

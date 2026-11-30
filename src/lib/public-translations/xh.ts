@@ -21,8 +21,8 @@ export const xh: PublicDictionary = {
   "common.enquireTrust": "Buza ngethrasti",
   "common.returnHome": "Buyela ekhaya",
   "common.optional": "(okuzikhethelayo)",
-  "hero.titleToday": "Cwangcisa namhlanje.",
-  "hero.titleLegacy": "Yakha ilifa elihlala ixesha elide.",
+  "hero.titleToday": "Cwangcisa namhlanje",
+  "hero.titleLegacy": "Yakha ilifa elihlala ixesha elide",
   "hero.subtitle": "Yenza umyolelo yakho kwi-intanethi, phonononga ukucwangciswa kwethrasti, uze uthathe amanyathelo asebenzayo ngekamva losapho lwakho.",
   "paths.willTitle": "Yenza umyolelo yakho kwi-intanethi",
   "paths.willBody": "Qhubeka kwinkonzo ye-SmartWill yokwenza umyolelo kwi-intanethi. Le nkonzo ivula kwi-thebhu entsha.",
@@ -145,5 +145,5 @@ export const xh: PublicDictionary = {
   "privacy.body1": "Siqokelela iinkcukacha ozifakayo ukuze iqela le-LegacyBuilder liqonde kwaye liphendule umbuzo wakho ngethrasti ngendlela oyikhethileyo yoqhagamshelwano.",
   "privacy.body2": "Yabelana kuphela ngezinto ezifanelekileyo. Ungathumi iinombolo ze-ID, iinkcukacha zebhanki, amagama ayimfihlo okanye amaxwebhu ngale fomu.",
   "privacy.body3": "Ukubuza, ukulungisa okanye ukucela ukususwa kweenkcukacha zombuzo wakho, qhagamshelana no",
-  "notFound.message": "Ewe! Iphepha alifunyenwanga",
+  "notFound.message": "Iphepha alifunyenwanga",
 };

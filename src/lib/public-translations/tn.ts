@@ -21,8 +21,8 @@ export const tn: PublicDictionary = {
   "common.enquireTrust": "Botsa ka trasete",
   "common.returnHome": "Boela gae",
   "common.optional": "(ga go a patelesega)",
-  "hero.titleToday": "Rulaganya gompieno.",
-  "hero.titleLegacy": "Aga lefa le le tla tshelang lobaka lo le leele.",
+  "hero.titleToday": "Rulaganya gompieno",
+  "hero.titleLegacy": "Aga lefa le le tla tshelang lobaka lo le leele",
   "hero.subtitle": "Kwala lokwalokaboboswa la gago mo inthaneteng, batlisisa thulaganyo ya trasete, mme o tsae dikgato tse di mosola tsa isago ya lelapa la gago.",
   "paths.willTitle": "Kwala lokwalokaboboswa la gago mo inthaneteng",
   "paths.willBody": "Tswelela kwa tirelong ya SmartWill ya lokwalokaboboswa mo inthaneteng go kwala lokwalokaboboswa la gago. Tirelo eno e bula thebe e ntšha.",
@@ -145,5 +145,5 @@ export const tn: PublicDictionary = {
   "privacy.body1": "Re kokoanya dintlha tse o di tsenyang gore setlhopha sa LegacyBuilder se tlhaloganye mme se arabe potso ya gago ka trasete ka mokgwa wa kekgolagano o o o tlhophileng.",
   "privacy.body2": "Kabelana fela ka se se maleba. O se romele dinomoro tsa ID, dintlha tsa panka, mafoko a sephiri kgotsa ditokomane ka foromo eno.",
   "privacy.body3": "Go botsa, go baakanya kgotsa go kopa phimolo ya dintlha tsa potso ya gago, ikgolaganye le",
-  "notFound.message": "Ee! Tsebe ga e a bonwa",
+  "notFound.message": "Tsebe ga e a bonwa",
 };

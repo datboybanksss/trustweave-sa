@@ -21,13 +21,13 @@ export function MobileNavigation() {
   const linkClassName = "flex w-full items-center gap-3 rounded-lg p-3 text-left font-medium transition-colors hover:bg-muted/50";
 
   return (
-    <div className="flex items-center justify-between border-b bg-background/95 p-4 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
       <Link
         to="/"
         className="inline-flex items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         aria-label={t("nav.homeAria")}
       >
-        <BrandLogo />
+        <BrandLogo className="w-[150px] sm:w-[150px] xl:w-[150px]" />
       </Link>
 
       <Drawer open={isOpen} onOpenChange={setIsOpen}>
@@ -46,7 +46,7 @@ export function MobileNavigation() {
                 className="inline-flex items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 aria-label={t("nav.homeAria")}
               >
-                <BrandLogo />
+                <BrandLogo className="w-[150px] sm:w-[150px] xl:w-[150px]" />
               </Link>
               <DrawerClose asChild>
                 <Button variant="ghost" size="sm" className="p-2" aria-label={t("nav.closeMenu")}>
